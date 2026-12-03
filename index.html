@@ -141,20 +141,41 @@ async function apiFetch(pathname, options) {
   var opts = options || {};
   var list = AIMK_API_OK ? [AIMK_API_OK].concat(AIMK_API.filter(function(u){return u!==AIMK_API_OK;})) : AIMK_API;
   var lastErr = null;
+  var started = Date.now();
+  var DEADLINE = 30000;   // 总时限, 免得用户干等
+  // Cloudflare 免费版没有大陆节点, 国内链路实测 1~10s 且偶发连接失败;
+  // workers.dev 回退端点又被 DNS 污染(解析到 Facebook 段 IP)。
+  // 所以: 首选端点最多试 3 次 + 退避, 单次 12s 超时, 避免"发出去但响应丢了"重复扣额度。
   for (var i = 0; i < list.length; i++) {
-    try {
-      var res = await fetch(list[i] + pathname, opts);
-      if (res.status === 0 || (res.type && res.type === 'error')) throw new Error('network');
-      AIMK_API_OK = list[i];
-      return res;
-    } catch (e) { lastErr = e; }
+    var maxTry = (i === 0) ? 3 : 1;
+    for (var attempt = 0; attempt < maxTry; attempt++) {
+      if (Date.now() - started > DEADLINE) break;
+      var timer = null;
+      try {
+        var myOpts = opts;
+        if (typeof AbortController !== 'undefined' && !opts.signal) {
+          var ctl = new AbortController();
+          myOpts = Object.assign({}, opts, { signal: ctl.signal });
+          timer = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 12000);
+        }
+        var res = await fetch(list[i] + pathname, myOpts);
+        if (timer) clearTimeout(timer);
+        if (res.status === 0 || (res.type && res.type === 'error')) throw new Error('network');
+        AIMK_API_OK = list[i];
+        return res;
+      } catch (e) {
+        if (timer) clearTimeout(timer);
+        lastErr = e;
+        if (attempt < maxTry - 1) await new Promise(function (r) { setTimeout(r, 400 * (attempt + 1)); });
+      }
+    }
   }
   throw lastErr || new Error('all endpoints failed');
 }
 </script>
 
-  <link rel="canonical" href="https://aimk-ai-service.pages.dev/">
-  <meta property="og:url" content="https://aimk-ai-service.pages.dev/">
+  <link rel="canonical" href="https://lwy907919-a11y.github.io/ai-service/">
+  <meta property="og:url" content="https://lwy907919-a11y.github.io/ai-service/">
 </head>
 <body>
 <div class="container">
@@ -465,15 +486,15 @@ async function apiFetch(pathname, options) {
 <footer>
   <h3>AI Money Kit · 服务线</h3>
   <div class="related-grid">
-    <a href="https://aimk-cn.pages.dev/">
+    <a href="https://lwy907919-a11y.github.io/ai-money-kit-cn/">
       <strong>🇨🇳 AI 赚钱工具包(主站)</strong>
       <span>5 套 AI 副业系统,自己用</span>
     </a>
-    <a href="https://aimk-cn-free.pages.dev/">
+    <a href="https://lwy907919-a11y.github.io/ai-money-kit-cn-free/">
       <strong>🆓 中文免费工具</strong>
       <span>先免费生成一版试试</span>
     </a>
-    <a href="https://aimk-global.pages.dev/">
+    <a href="https://lwy907919-a11y.github.io/ai-money-kit/">
       <strong>🌍 AI Money Kit(Global)</strong>
       <span>English version</span>
     </a>

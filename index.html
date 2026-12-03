@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 代搭建服务 — 智能体/客服/代写,一次性交付不做订阅 | AI Money Kit 服务线</title>
+<meta name="description" content="帮你把 AI 装进店里:AI 智能体搭建 ¥1500/单 3 小时交付,AI 客服 FAQ 库 ¥800 一次性,公众号/小红书代写 ¥300/篇起。一次付费、交付完结账,不做订阅、不做会员。">
+<meta name="keywords" content="AI智能体搭建,AI代搭建,AI代部署,AI客服,AI自动回复,FAQ库,公众号代写,小红书代写,AI简历优化,一次性收费,实体店降本">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.7; color: #1a1a1a; background: #fafafa; }
+.container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+.hero { text-align: center; padding: 70px 20px; background: linear-gradient(135deg, #ee0979 0%, #ff6a00 50%, #ffb800 100%); color: white; border-radius: 12px; margin-bottom: 30px; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.2) 0%, transparent 50%), radial-gradient(circle at 80% 30%, rgba(255,255,255,0.15) 0%, transparent 50%); }
+.hero h1 { font-size: 2.8rem; font-weight: 900; margin-bottom: 16px; line-height: 1.15; position: relative; }
+.hero .highlight { background: linear-gradient(transparent 60%, #ffeb3b 60%); padding: 0 8px; color: #1a1a1a; }
+.hero p { font-size: 1.2rem; opacity: 0.95; max-width: 760px; margin: 0 auto 24px; position: relative; font-weight: 600; }
+.hero .stats { display: flex; justify-content: center; gap: 40px; margin: 30px 0; flex-wrap: wrap; position: relative; }
+.hero .stat { text-align: center; }
+.hero .stat-num { font-size: 2.4rem; font-weight: 900; color: #ffeb3b; line-height: 1; }
+.hero .stat-label { font-size: 0.9rem; opacity: 0.95; margin-top: 4px; }
+.hero .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; position: relative; }
+.cta-btn { display: inline-block; background: white; color: #ee0979; padding: 16px 32px; border-radius: 8px; text-decoration: none; font-weight: 800; transition: transform 0.2s; font-size: 1.1rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.cta-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+.cta-secondary { background: rgba(0,0,0,0.8); color: #ffeb3b; }
+.alert { background: #fff5f8; border: 2px dashed #ee0979; padding: 20px 24px; border-radius: 12px; margin: 24px 0; }
+.alert strong { color: #ee0979; }
+.section { margin: 50px 0; }
+.section h2 { font-size: 1.8rem; margin-bottom: 20px; color: #1a1a1a; text-align: center; }
+.section .sub { text-align: center; color: #666; font-size: 1rem; margin: -8px 0 24px; }
+
+/* 价格表 */
+.price-table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.price-table thead { background: #1a1a1a; color: white; }
+.price-table th { padding: 14px 12px; text-align: left; font-size: 0.95rem; }
+.price-table td { padding: 16px 12px; border-bottom: 1px solid #eee; font-size: 0.95rem; vertical-align: top; }
+.price-table tr:last-child td { border-bottom: none; }
+.price-table .svc { font-weight: 800; color: #1a1a1a; white-space: nowrap; }
+.price-table .svc span { display: block; font-weight: 400; color: #888; font-size: 0.8rem; margin-top: 4px; }
+.price-table .price-cell { font-weight: 900; color: #ee0979; font-size: 1.05rem; white-space: nowrap; }
+.price-table .price-cell small { display: block; font-weight: 500; color: #888; font-size: 0.75rem; margin-top: 4px; }
+.price-table tbody tr:hover { background: #fffafc; }
+.price-table .hot { background: #fff5f8; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* 交付流程 */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin: 24px 0; }
+.step { background: white; padding: 22px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-top: 4px solid #ee0979; position: relative; }
+.step .num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: #ee0979; color: white; font-weight: 800; font-size: 0.95rem; margin-bottom: 10px; }
+.step h3 { font-size: 1.05rem; color: #1a1a1a; margin-bottom: 8px; }
+.step p { font-size: 0.9rem; color: #555; }
+.step .who { margin-top: 10px; font-size: 0.8rem; color: #888; border-top: 1px dashed #eee; padding-top: 8px; }
+.step .who b { color: #ee0979; }
+
+/* 交付物预览 */
+.deliverable-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin: 24px 0; }
+.deliverable { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border: 1px solid #eee; }
+.deliverable .preview { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); color: #e5e7eb; padding: 18px; font-size: 0.8rem; line-height: 1.8; min-height: 190px; font-family: ui-monospace, Consolas, "Courier New", monospace; }
+.deliverable .preview .row { display: flex; gap: 8px; padding: 3px 0; border-bottom: 1px dashed #3f3f3f; }
+.deliverable .preview .row:last-child { border-bottom: none; }
+.deliverable .preview .k { color: #ffeb3b; flex: 0 0 74px; }
+.deliverable .preview .v { color: #d1d5db; flex: 1; }
+.deliverable .meta { padding: 18px; }
+.deliverable .meta h3 { font-size: 1.05rem; color: #1a1a1a; margin-bottom: 8px; }
+.deliverable .meta p { font-size: 0.88rem; color: #555; }
+.tagline-chip { display: inline-block; background: #fef3c7; color: #92400e; border: 1px dashed #f59e0b; padding: 2px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-bottom: 10px; }
+.disclaimer { background: #fff5f8; border: 2px dashed #ee0979; border-radius: 12px; padding: 20px 24px; margin: 24px 0; font-size: 0.95rem; color: #1a1a1a; }
+.disclaimer strong { color: #ee0979; }
+
+/* 免费诊断表单 */
+.diag-box { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); color: white; border-radius: 16px; padding: 36px 32px; margin: 30px 0; box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+.diag-box h2 { color: white; font-size: 1.8rem; margin-bottom: 8px; }
+.diag-box .sub { color: #9ca3af; text-align: left; margin-bottom: 24px; }
+.diag-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 780px; }
+.diag-form .full { grid-column: 1 / -1; }
+.diag-form label { display: block; font-size: 0.85rem; color: #d1d5db; margin-bottom: 6px; font-weight: 600; }
+.diag-form input, .diag-form select, .diag-form textarea { width: 100%; padding: 13px 15px; border: 2px solid #3f3f3f; border-radius: 8px; font-size: 1rem; background: #262626; color: white; outline: none; font-family: inherit; }
+.diag-form input:focus, .diag-form select:focus, .diag-form textarea:focus { border-color: #ee0979; }
+.diag-form textarea { min-height: 96px; resize: vertical; }
+.diag-form select option { background: #262626; color: white; }
+.diag-form .btn { background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%); color: white; border: none; padding: 15px 32px; border-radius: 8px; font-weight: 800; font-size: 1.05rem; cursor: pointer; transition: transform 0.2s; font-family: inherit; }
+.diag-form .btn:hover { transform: translateY(-2px); }
+.diag-note { margin-top: 16px; font-size: 0.82rem; color: #9ca3af; }
+.diag-note a { color: #ffeb3b; }
+.diag-result { margin-top: 14px; font-size: 0.9rem; color: #ffeb3b; display: none; }
+
+/* 支付 */
+.payment-section { background: linear-gradient(135deg, #fff5f8 0%, #ffe0e8 100%); border: 2px dashed #ee0979; padding: 36px 30px; border-radius: 16px; margin: 30px 0; text-align: center; }
+.payment-section h3 { color: #ee0979; margin-bottom: 8px; font-size: 1.4rem; }
+.payment-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 26px 0; text-align: left; }
+.payment-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 2px solid transparent; }
+.payment-card.active { border-color: #22c55e; }
+.payment-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white; margin-bottom: 12px; }
+.payment-card h4 { font-size: 1.05rem; margin-bottom: 6px; color: #1a1a1a; }
+.payment-card p { font-size: 0.85rem; color: #666; }
+.payment-rules { text-align: left; max-width: 760px; margin: 0 auto; background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.payment-rules h4 { color: #ee0979; margin-bottom: 12px; font-size: 1.1rem; }
+.payment-rules li { margin-bottom: 10px; font-size: 0.95rem; color: #444; padding-left: 22px; position: relative; list-style: none; }
+.payment-rules li::before { content: '→'; position: absolute; left: 0; color: #ee0979; font-weight: 700; }
+
+/* FAQ */
+.faq { background: white; padding: 30px; border-radius: 12px; margin: 30px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.faq h2 { color: #1a1a1a; margin-bottom: 4px; }
+.faq h3 { margin-top: 20px; color: #ee0979; font-size: 1.05rem; }
+.faq h3:first-of-type { margin-top: 16px; }
+.faq p { margin-top: 8px; color: #444; font-size: 0.95rem; }
+
+/* 承诺/做法 */
+.promise-box { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border: 2px solid #f59e0b; padding: 26px; border-radius: 12px; margin: 30px 0; text-align: center; }
+.promise-box h3 { color: #92400e; font-size: 1.4rem; margin-bottom: 12px; }
+.promise-box p { color: #78350f; font-size: 1.05rem; }
+
+footer { background: #1a1a1a; color: white; padding: 44px 20px; margin-top: 60px; border-radius: 12px 12px 0 0; }
+footer a { color: #ee0979; text-decoration: none; }
+footer h3 { margin-bottom: 16px; text-align: center; font-size: 1.25rem; }
+.related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 20px 0; max-width: 820px; margin-left: auto; margin-right: auto; }
+.related-grid a { background: #2a2a2a; color: white; padding: 14px; border-radius: 6px; text-decoration: none; display: block; }
+.related-grid a:hover { background: #3a3a3a; }
+.related-grid a strong { display: block; margin-bottom: 4px; font-size: 0.95rem; }
+.related-grid a span { font-size: 0.8rem; opacity: 0.7; }
+.foot-line { text-align: center; opacity: 0.7; font-size: 0.9rem; padding-top: 20px; border-top: 1px solid #444; margin-top: 24px; }
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: 2rem; }
+  .hero .stats { gap: 22px; }
+  .diag-form { grid-template-columns: 1fr; }
+  .price-table { font-size: 0.85rem; }
+}
+</style>
+<script src="https://aimk-api.pages.dev/track.js" defer></script>
+<script>
+// ==================== API 容灾客户端 (自动在 workers.dev / pages.dev 之间切换) ====================
+// workers.dev 在中国大陆常被 DNS 污染(实测解析到 162.125.18.129 = Dropbox 的 IP),
+// pages.dev 解析到合法的 Cloudflare 边缘 IP。这里按顺序尝试, 记住哪个能用。
+var AIMK_API = [
+  'https://aimk-api.pages.dev',
+  'https://ai-money-kit-backend.lwy907919.workers.dev'
+];
+var AIMK_API_OK = null;
+async function apiFetch(pathname, options) {
+  var opts = options || {};
+  var list = AIMK_API_OK ? [AIMK_API_OK].concat(AIMK_API.filter(function(u){return u!==AIMK_API_OK;})) : AIMK_API;
+  var lastErr = null;
+  for (var i = 0; i < list.length; i++) {
+    try {
+      var res = await fetch(list[i] + pathname, opts);
+      if (res.status === 0 || (res.type && res.type === 'error')) throw new Error('network');
+      AIMK_API_OK = list[i];
+      return res;
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error('all endpoints failed');
+}
+</script>
+
+  <link rel="canonical" href="https://aimk-ai-service.pages.dev/">
+  <meta property="og:url" content="https://aimk-ai-service.pages.dev/">
+</head>
+<body>
+<div class="container">
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <h1>你说"我是开火锅店的"<br><span class="highlight">AI 3 小时给你装好</span></h1>
+  <p>不用你自己研究工具、不用注册一堆账号、不用学代码。<br><strong>你告诉我做什么生意，我给你把 AI 装好，你直接用。</strong></p>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">项 AI 代搭建服务</div></div>
+    <div class="stat"><div class="stat-num">3 小时</div><div class="stat-label">最快交付（智能体）</div></div>
+    <div class="stat"><div class="stat-num">¥99</div><div class="stat-label">最低单价起</div></div>
+    <div class="stat"><div class="stat-num">0 订阅</div><div class="stat-label">一次付费，交付完结账</div></div>
+  </div>
+  <div class="cta-row">
+    <a href="#diag" class="cta-btn">🆓 先免费帮我诊断一次 →</a>
+    <a href="#pricing" class="cta-btn cta-secondary">💰 看价格表</a>
+  </div>
+</div>
+
+<div class="alert">
+  <strong>📌 先把话说清楚:这是服务,不是会员。</strong>
+  一次付费、一次交付、交付完结账。<strong>不做订阅、不做会员、不做自动续费、不设年费。</strong>
+  绝大多数服务你付一次钱就结束了,东西归你,后面不会再有人来问你"要不要续费"。
+</div>
+
+<div class="promise-box">
+  <h3>🤝 我们怎么做事</h3>
+  <p>不画饼、不卖焦虑、不接你根本不需要的活。<br>
+  你买的是 <strong>做完就能用的成品</strong>(不是课程、不是账号、不是试用),<br>
+  <strong>交付前一定先跟你确认方向</strong>——方向错了我们直接讲,不会硬塞给你一堆用不上的功能。</p>
+</div>
+
+<!-- ============ 价格表 ============ -->
+<div class="section" id="pricing">
+  <h2>💰 价格表(服务 / 交付物 / 周期 / 价格)</h2>
+  <p class="sub">表里写什么,交付就按什么来。周期是从付款开始算。</p>
+  <div class="table-wrap">
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>服务</th>
+          <th>交付物(你拿走的东西)</th>
+          <th>周期</th>
+          <th>价格</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="hot">
+          <td class="svc">🤖 AI 智能体搭建<span>代部署 / 代搭建</span></td>
+          <td>一个能直接用的 AI 智能体(扣子 / Coze,微信或网页都能挂)+ 5 步部署 SOP + 你的行业知识库 + 1 次调试</td>
+          <td>3 小时</td>
+          <td class="price-cell">¥1500 / 单<small>一次交付,不续费</small></td>
+        </tr>
+        <tr>
+          <td class="svc">💬 AI 客服自动回复<span>FAQ 库 + 平台配置</span></td>
+          <td>30 条 FAQ 回复库表格(Excel)+ 平台接入配置 + 1 次调优 + 自助修改说明</td>
+          <td>1 天</td>
+          <td class="price-cell">¥800 一次性<small>可选:之后要我一直维护,¥500/月(自愿加,不绑)</small></td>
+        </tr>
+        <tr>
+          <td class="svc">✍️ AI 公众号 / 小红书代写<span>AI 辅助,人工改</span></td>
+          <td>成稿(带标题 / 封面文案)+ 30 个选题表 + 排版建议,可指定风格</td>
+          <td>1 小时 5 篇</td>
+          <td class="price-cell">¥300 / 篇起<small>10 篇起 ¥2600</small></td>
+        </tr>
+        <tr>
+          <td class="svc">📄 AI 简历优化<span>针对岗位改写</span></td>
+          <td>1 份改写稿 + ATS 关键词对照表 + 排版终稿 + 1 次修改</td>
+          <td>24 小时</td>
+          <td class="price-cell">¥99 / 份<small>3 份起 ¥269</small></td>
+        </tr>
+        <tr>
+          <td class="svc">💎 AI 提示词包定制<span>按你的行业写</span></td>
+          <td>10–20 条行业专用提示词 + 使用说明 + 3 个现成模板(表格/文案/回复)</td>
+          <td>2 天</td>
+          <td class="price-cell">¥299 / 套<small>一次买断</small></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="text-align:center; color:#666; font-size:0.88rem; margin-top:16px;">
+    💡 只有一个例外:AI 客服如果你要我长期帮你改(加新问题、调语气),那是 ¥500/月。<strong>你不加,已经交付的东西照常能用</strong>,不存在"到期停用"这回事。
+  </p>
+</div>
+
+<!-- ============ 交付流程 ============ -->
+<div class="section" id="process">
+  <h2>📦 交付流程(5 步,每一步你都知道我在干嘛)</h2>
+  <p class="sub">最长的单子 2 天,最短的 3 小时。</p>
+  <div class="steps">
+    <div class="step">
+      <span class="num">1</span>
+      <h3>免费诊断</h3>
+      <p>你说一下你现在怎么接单、怎么回客户、怎么发内容。我当天回你 3 句话:能做 / 不能做 / 怎么做。</p>
+      <div class="who"><b>你要做</b>:说一句你的生意<br><b>我做</b>:当天给结论,不绕弯</div>
+    </div>
+    <div class="step">
+      <span class="num">2</span>
+      <h3>确认方向</h3>
+      <p>开工前把"做哪个场景、接哪个平台、话术什么语气"写成清单跟你对齐。你点头我再动手,不会先做完再让你将就。</p>
+      <div class="who"><b>你要做</b>:看清单、提一次意见<br><b>我做</b>:写清楚再动手</div>
+    </div>
+    <div class="step">
+      <span class="num">3</span>
+      <h3>付款开工</h3>
+      <p>先收款后交付:定金 30%,验收后付尾款 70%。<strong>付款后 24 小时内一定开工</strong>,我会把工作文档发你。</p>
+      <div class="who"><b>你要做</b>:微信/支付宝付定金<br><b>我做</b>:24 小时内建文档、开工</div>
+    </div>
+    <div class="step">
+      <span class="num">4</span>
+      <h3>交付成品</h3>
+      <p>你在飞书 / 腾讯文档里能实时看到进度。做完给你成品,外加一份"你自己以后怎么改"的说明。</p>
+      <div class="who"><b>你要做</b>:看进度、随时问<br><b>我做</b>:成品 + 自助修改说明</div>
+    </div>
+    <div class="step">
+      <span class="num">5</span>
+      <h3>调试验收</h3>
+      <p>我陪你跑通一次,第一次改到能用为止。交付后 7 天内同一个问题再找我,不额外收费,帮你把卡点解决掉。</p>
+      <div class="who"><b>你要做</b>:真实试一次、说哪里别扭<br><b>我做</b>:改到你能用</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 免费诊断 ============ -->
+<div class="section" id="diag">
+  <div class="diag-box">
+    <h2>🆓 先免费帮我诊断一次</h2>
+    <p class="sub">B2B 冷启动靠的就是这一步:你先说清楚你的生意,我先告诉你值不值得做。不成交也完全没关系,诊断结论就当免费参考。</p>
+    <form class="diag-form" id="diagForm" onsubmit="return false;">
+      <div>
+        <label for="d-email">邮箱 *</label>
+        <input type="email" id="d-email" name="email" placeholder="you@example.com" required>
+      </div>
+      <div>
+        <label for="d-wechat">微信号 *</label>
+        <input type="text" id="d-wechat" name="wechat" placeholder="方便我加你回一句" required>
+      </div>
+      <div class="full">
+        <label for="d-industry">你做什么生意</label>
+        <select id="d-industry" name="industry">
+          <option value="">选一个(可留空)</option>
+          <option>餐饮 / 火锅 / 咖啡 / 烘焙</option>
+          <option>美业 / 美甲 / 医美 / 皮肤管理</option>
+          <option>教培 / 培训 / 少儿体能</option>
+          <option>健身 / 私教 / 瑜伽</option>
+          <option>电商 / 淘宝 / 拼多多 / 抖音小店</option>
+          <option>宠物店 / 宠物医院 / 宠物美容</option>
+          <option>婚庆摄影 / 家政 / 装修 / 本地其他</option>
+          <option>其它(在下面写一句就行)</option>
+        </select>
+      </div>
+      <div class="full">
+        <label for="d-desc">一句话描述你的生意 *</label>
+        <textarea id="d-desc" name="desc" placeholder="例:我在西安开火锅店,3 家店,每天客服问得最多的是订座和停车,晚上还得回微信" required></textarea>
+      </div>
+      <div class="full">
+        <button type="submit" class="btn">发起免费诊断 →</button>
+        <span class="diag-result" id="diagResult"></span>
+      </div>
+    </form>
+    <p class="diag-note">
+      提交后会用你本机的邮件客户端发一封邮件到 <a href="mailto:lwy907919@gmail.com">lwy907919@gmail.com</a>(内容自动填好,你点发送就行)。<br>
+      也可以直接发邮件到 <a href="mailto:lwy907919@gmail.com">lwy907919@gmail.com</a>,标题写「免费诊断」,正文写一句你的生意 —— 我通常当天回,最迟 24 小时。
+    </p>
+  </div>
+</div>
+
+<!-- ============ 交付物预览(非案例) ============ -->
+<div class="section" id="deliverables">
+  <h2>👀 我能现场给你看的:交付物长什么样</h2>
+  <p class="sub">下面是交付物长什么样(示意图 / 模板示例)。</p>
+
+  <div class="deliverable-grid">
+    <div class="deliverable">
+      <div class="preview">
+        <div class="row"><span class="k">人设</span><span class="v">西安老铜锅火锅店·订座助手</span></div>
+        <div class="row"><span class="k">开场白</span><span class="v">您好～我们 11:00–22:00 营业,现在可以订座</span></div>
+        <div class="row"><span class="k">知识库</span><span class="v">menu.csv / price.csv / faq.md</span></div>
+        <div class="row"><span class="k">技能</span><span class="v">订座登记 / 停车查询 / 优惠推送</span></div>
+        <div class="row"><span class="k">变量</span><span class="v">人数 / 到店时间 / 忌口</span></div>
+        <div class="row"><span class="k">回复示例</span><span class="v">4 位今晚 7 点,鸳鸯锅够吗?</span></div>
+        <div class="row"><span class="k">状态</span><span class="v">已发布 · 微信可挂</span></div>
+      </div>
+      <div class="meta">
+        <span class="tagline-chip">示意图 / 模板示例</span>
+        <h3>🤖 一个真能用的智能体配置</h3>
+        <p>不是"给你一堆教程自己拼"。我按你的行业把人设、知识库、技能、变量、回复示例全部填好,发布完就能挂到微信或网页上。附 5 步部署 SOP,你自己再挂一遍也不慌。</p>
+      </div>
+    </div>
+
+    <div class="deliverable">
+      <div class="preview">
+        <div class="row"><span class="k">#01</span><span class="v">今晚还营业吗 → 营业到 22:00,最后点单 21:30</span></div>
+        <div class="row"><span class="k">#02</span><span class="v">有停车位吗 → 门口 20 个,消费满 200 免费 2 小时</span></div>
+        <div class="row"><span class="k">#03</span><span class="v">需要预定吗 → 建议提前 1 天,电话 / 微信都行</span></div>
+        <div class="row"><span class="k">#04</span><span class="v">几个人合适 → 4-6 人点鸳鸯锅 + 毛肚拼盘</span></div>
+        <div class="row"><span class="k">…</span><span class="v">共 30 条,按高频 → 低频排</span></div>
+        <div class="row"><span class="k">字段</span><span class="v">问题 / 标准答案 / 语气 / 平台 / 触发词</span></div>
+      </div>
+      <div class="meta">
+        <span class="tagline-chip">示意图 / 模板示例</span>
+        <h3>📋 一份 30 条 FAQ 库表格</h3>
+        <p>你自己被问最多的问题,直接列成能贴进机器人的标准答案。每条带语气标注和触发词,你以后加新问题也知道按什么格式写。</p>
+      </div>
+    </div>
+
+    <div class="deliverable">
+      <div class="preview">
+        <div class="row"><span class="k">01</span><span class="v">冬天第一锅,谁来吃这顿</span></div>
+        <div class="row"><span class="k">02</span><span class="v">人均 60 的火锅,怎么点不踩雷</span></div>
+        <div class="row"><span class="k">03</span><span class="v">3 个人吃火锅,锅底怎么选</span></div>
+        <div class="row"><span class="k">结构</span><span class="v">痛点开场 → 3 个选项 → 结尾引导</span></div>
+        <div class="row"><span class="k">配图</span><span class="v">封面文案 + 3 张图说明</span></div>
+        <div class="row"><span class="k">…</span><span class="v">共 30 个选题,按周排</span></div>
+      </div>
+      <div class="meta">
+        <span class="tagline-chip">示意图 / 模板示例</span>
+        <h3>✍️ 一个公众号 / 小红书选题表</h3>
+        <p>不是"AI 味"的通稿。我会先读你已有的内容口味,再写。选题表按周排好,你只要往里填今天发生的事。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <strong>📌 关于案例,实话实说:</strong><br>
+    我们 <strong>2026 年 12 月上线</strong>,首批客户案例在真实成交后补充。<br>
+    在那之前,我不打算拿编的截图和编的数字糊弄你 —— 所以这一栏放的是<strong>你能拿到手的东西</strong>,不是别人的战绩。
+  </div>
+</div>
+
+<!-- ============ 支付 ============ -->
+<div class="section" id="payment">
+  <div class="payment-section">
+    <h3>💳 怎么付</h3>
+    <p style="color:#1a1a1a; margin-bottom:0;">先收款后交付,微信 / 支付宝都行,不走任何自动续费通道。</p>
+    <div class="payment-grid">
+      <div class="payment-card active">
+        <div class="payment-icon" style="background:linear-gradient(135deg,#ee0979,#ff6a00);">💚</div>
+        <h4>微信支付</h4>
+        <p>加我微信 / 直接扫收款码,付完把截图发我,我在文档里标注"已开工"。</p>
+      </div>
+      <div class="payment-card active">
+        <div class="payment-icon" style="background:linear-gradient(135deg,#1677ff,#00a2ff);">💙</div>
+        <h4>支付宝</h4>
+        <p>同样先付后交付,付款备注写你的称呼,我这边好对账。</p>
+      </div>
+      <div class="payment-card">
+        <div class="payment-icon" style="background:#1a1a1a;">✉️</div>
+        <h4>对公 / 发票</h4>
+        <p>需要走公户或开票的,提前说,我把收款方式单独发你,内容一样。</p>
+      </div>
+    </div>
+
+    <div class="payment-rules">
+      <h4>📋 付款与开工规则</h4>
+      <ul>
+        <li><strong>付款后 24 小时内开工</strong>,并把工作文档链接发你。</li>
+        <li><strong>先收款后交付</strong>:定金 30% 开工,尾款 70% 你验收通过后付。没有月费、没有年费、没有自动扣款。</li>
+        <li><strong>交付前会先跟你确认方向</strong>:做什么场景、接哪个平台、话术什么语气,写清楚你点头再动手。</li>
+        <li><strong>如果开工后 24 小时内你发现方向完全不对,我们直接终止,不收尾款</strong>,定金那一笔原额还你,一分钱不扣。</li>
+        <li><strong>交付后 7 天内</strong>,同一个问题你再找我,我不额外收费 —— 我会帮你把卡点解决掉,而不是收钱走人。</li>
+        <li>如果 7 天后你想让我继续维护(比如 AI 客服加新问题),那是 ¥500/月,你自愿加,不加也不影响已交付的东西继续用。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FAQ ============ -->
+<div class="section" id="faq">
+  <div class="faq">
+    <h2>💬 常见问题</h2>
+
+    <h3>Q: 这是会员吗?后面还要再交钱吗?</h3>
+    <p>不是会员,也不是订阅。<strong>一次付费、一次交付、交付完结账。</strong>只有 AI 客服这一个可选的长期维护项(¥500/月),你不加,已经交付的东西照常能用。</p>
+
+    <h3>Q: 效果到底怎么样?说实话。</h3>
+    <p>说实话:AI 客服和代写属于成熟场景,铺上去当天就能用,这是最稳的两块。智能体搭建省的是"你不用自己折腾三天",<strong>不是让你的转化率翻倍</strong>。如果你的场景不适合,我在第 1 步免费诊断的时候就直接告诉你别做。</p>
+
+    <h3>Q: 我完全不懂技术,行不行?</h3>
+    <p>行。所有东西我都给你成品,再给一份"你自己以后怎么改"的说明,你照着改就行。你这边只需要配合一件事:把你的业务信息给我(菜单 / 价目表 / 最常被问的 10 个问题 / 你说话的语气)。</p>
+
+    <h3>Q: 多久能做完?</h3>
+    <p>智能体 3 小时,客服 FAQ 库 1 天,代写 1 小时 5 篇,简历 24 小时,提示词包 2 天。<strong>付款后 24 小时内一定开工</strong>。</p>
+
+    <h3>Q: 做完之后我自己能改吗?</h3>
+    <p>能,而且这是我做交付的基本要求。每个交付物都带一份自助修改说明(改哪一行、怎么改、改完怎么验证),不然你就被我绑死了,那不叫做服务。</p>
+
+    <h3>Q: 我先做哪一个?</h3>
+    <p>一般建议从 <strong>AI 客服(¥800)</strong> 或 <strong>公众号代写(¥300/篇起)</strong> 开始——投入小、见效快、你容易判断值不值。智能体 ¥1500 是服务里最贵的一个,建议先做完一次诊断再决定。</p>
+
+    <h3>Q: 能开票吗?能走公司账吗?</h3>
+    <p>能。提前说,我把对公收款方式单独发你。内容和服务线其他单子完全一样。</p>
+  </div>
+</div>
+
+<!-- ============ 联系方式 ============ -->
+<div class="section" id="contact">
+  <div class="alert" style="background:#fff5f8; border:2px solid #ee0979;">
+    <strong>📧 联系邮箱:</strong> <a href="mailto:lwy907919@gmail.com" style="color:#ee0979; font-weight:800;">lwy907919@gmail.com</a><br>
+    <span style="font-size:0.92rem; color:#555;">标题写「免费诊断」或「AI 服务 - 你要做的事」,我通常当天回,最迟 24 小时。</span>
+  </div>
+  <div style="text-align:center; margin-top:20px;">
+    <a href="#diag" class="cta-btn" style="background:linear-gradient(135deg,#ee0979,#ff6a00); color:white;">🆓 先免费帮我诊断一次 →</a>
+  </div>
+</div>
+
+<footer>
+  <h3>AI Money Kit · 服务线</h3>
+  <div class="related-grid">
+    <a href="https://aimk-cn.pages.dev/">
+      <strong>🇨🇳 AI 赚钱工具包(主站)</strong>
+      <span>5 套 AI 副业系统,自己用</span>
+    </a>
+    <a href="https://aimk-cn-free.pages.dev/">
+      <strong>🆓 中文免费工具</strong>
+      <span>先免费生成一版试试</span>
+    </a>
+    <a href="https://aimk-global.pages.dev/">
+      <strong>🌍 AI Money Kit(Global)</strong>
+      <span>English version</span>
+    </a>
+    <a href="https://lwy907919-a11y.github.io/terms/">
+      <strong>📜 服务条款</strong>
+      <span>开工前请先看一遍</span>
+    </a>
+  </div>
+  <div class="foot-line">
+    <p>© 2026 AI Money Kit by Hzylw. 服务线:一次付费、一次交付、不做订阅。</p>
+    <p>Questions? <a href="mailto:lwy907919@gmail.com">lwy907919@gmail.com</a></p>
+  </div>
+</footer>
+
+</div>
+<script>
+(function () {
+  var form = document.getElementById('diagForm');
+  var result = document.getElementById('diagResult');
+  form.addEventListener('submit', function () {
+    var email = document.getElementById('d-email').value.trim();
+    var wechat = document.getElementById('d-wechat').value.trim();
+    var industry = document.getElementById('d-industry').value;
+    var desc = document.getElementById('d-desc').value.trim();
+    if (!email || !wechat || !desc) { return; }
+    var body = '我要做一次免费诊断\n\n' +
+      '邮箱:' + email + '\n' +
+      '微信:' + wechat + '\n' +
+      '行业:' + (industry || '没填') + '\n' +
+      '我的生意:' + desc + '\n';
+    var subject = '免费诊断';
+    window.location.href = 'mailto:lwy907919@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    result.style.display = 'inline-block';
+    result.textContent = '已帮你填好邮件,点发送就行。没弹出来?直接发到 lwy907919@gmail.com 也一样。';
+  });
+})();
+</script>
+</body>
+</html>

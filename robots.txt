@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aimk-ai-service.pages.dev/sitemap.xml
+Sitemap: https://lwy907919-a11y.github.io/ai-service/sitemap.xml
